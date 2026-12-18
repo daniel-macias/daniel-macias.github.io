@@ -31,7 +31,7 @@ const Projects = () => {
         </ul>
       </section>
       <footer className='site-footer'>
-        <span>© {new Date().getFullYear()} Daniel Macías</span>
+        <span>Daniel Macías, {new Date().getFullYear()}</span>
         <nav aria-label='Social'><a href='https://github.com/daniel-macias' target='_blank' rel='noreferrer'>GitHub</a><a href='https://www.linkedin.com/in/daniel-mac%C3%ADas-reynaud-b4b69a152/' target='_blank' rel='noreferrer'>LinkedIn</a></nav>
       </footer>
     </div>

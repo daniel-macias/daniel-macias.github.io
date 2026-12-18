@@ -96,6 +96,20 @@ artistic personality. Software and business, the publisher behind Filibustero.
 - **Grain:** low or off.
 - **Labels:** technical metadata (platform, version, status, licence) used precisely.
 
+## Footers: a signature, not a claim
+
+On all three sites the global footer signs the work; it doesn't declare ownership.
+
+- Show the brand as it already appears: the name, or the existing logo. A year may
+  follow it ("Daniel Macías, 2026") if it sits well; it is optional.
+- No copyright symbol (©) and no "All rights reserved" / "Todos los derechos
+  reservados", in any language.
+- Don't swap the notice for a copyleft one, and don't add any other statement about
+  intellectual property.
+- Keep what already exists: the Copyfarleft page and its footer link where a site has
+  them, legally required third-party notices, and existing project licences.
+- The same footer on every page and in every supported language.
+
 ## A quick test for any page on any of the three sites
 
 1. Would this page still be recognisable with the logo covered? (Composition and type are

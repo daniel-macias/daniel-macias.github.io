@@ -86,6 +86,9 @@ and must look like the work of the same designer as Macicola, not like the same 
 All existing content, links, navigation, functionality, localization, SEO metadata,
 analytics, legal notices, human contributor credits and third-party licence notices.
 
+The one exception is the footer's ownership line: follow "Footers: a signature, not a
+claim" in `BRAND_GUIDELINES.md` (no ©, no "All rights reserved", no replacement notice).
+
 ### Quality bar
 
 - Works on desktop and mobile. Check 375px especially, with no horizontal overflow
