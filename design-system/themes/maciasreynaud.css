@@ -1,0 +1,53 @@
+/*
+ * Macias Reynaud: restrained, editorial, personal and professional.
+ * The theme maciasreynaud.com loads, after tokens.css and before graphic.css.
+ *
+ * Palette: the site's existing warm neutrals, ink on paper. The site's former
+ * pink accent was Macicola's and is deliberately gone; ink is the one strong
+ * colour, so "accent" here is a role filled by ink, not a new hue.
+ *
+ * Type: the site's existing faces. Merriweather (already its heading face)
+ * becomes the display face at its Black weight; Inter stays the text face.
+ * Fonts are loaded by styles/globals.css.
+ */
+:root {
+  /* Surfaces and text */
+  --g-paper: #F8F6F2;
+  --g-paper-2: #EEEAE4;
+  --g-ink: #262626;
+  --g-ink-strong: #171717;
+  --g-text: #525252;          /* 7.4:1 on paper */
+  --g-muted: #737373;         /* 4.6:1 on paper */
+  --g-line: rgba(0, 0, 0, .1);
+
+  /* Accents: ink, used sparingly. No pink. */
+  --g-accent: #262626;        /* the one heavy ring, rules, the primary button */
+  --g-accent-2: #EEEAE4;      /* tonal band, row hover tint */
+  --g-accent-strong: #171717;
+  --g-accent-hover: #414141;  /* the existing button hover */
+  --g-on-accent: #F8F6F2;
+  --g-focus: #262626;
+
+  /* Typography */
+  --g-font-text: "Inter", system-ui, sans-serif;
+  --g-font-serif: "Merriweather", Georgia, serif;
+  --g-display: "Merriweather", Georgia, serif;
+  --g-display-outline: "Merriweather", Georgia, serif;
+  --g-display-weight: 900;
+  --g-outline-weight: 900;
+  --g-display-leading: .94;        /* a serif with accents (Macías) needs more room */
+  --g-display-tracking: -.035em;   /* the site's existing heading tracking */
+  --g-outline-tracking: -.03em;
+  --g-stroke: max(1.25px, .018em); /* finer than Macicola: serif hairlines */
+
+  /* Labels: a touch quieter */
+  --g-label-tracking: .18em;       /* the site's existing label tracking */
+
+  /* Character */
+  --g-motion-intensity: .5;
+  --g-grain-opacity: 0;
+  --g-ring-opacity: .6;
+  --g-ring-hover-scale: 1.02;
+  --g-rise-distance: 24px;
+  --g-max: 1024px;
+}

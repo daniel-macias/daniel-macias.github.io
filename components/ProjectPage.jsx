@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
+import { Reveal } from '@design-system/react';
 
 /**
  * @param {{
@@ -24,46 +25,44 @@ const ProjectPage = ({ name, descriptionKey, technologies, date, scopeKey, demoU
   const { t } = useTranslation('common');
 
   return (
-    <main className='min-h-screen px-6 pb-24 pt-32'>
+    <main className='project'>
       <Head><title>{`${name} | Daniel Macías`}</title></Head>
-      <div className='mx-auto max-w-[976px]'>
-        <Link href='/#projects' className='text-link text-[#525252]'>
+      <div className='site-container'>
+        <Link href='/#projects' className='text-link text-[var(--g-text)]'>
           <FontAwesomeIcon icon={faArrowLeft} /> {t('back-to-projects')}
         </Link>
-        <div className='mt-10 grid items-center gap-10 border-b border-black/10 pb-14 md:grid-cols-2'>
-          <div>
+        <Reveal className='project__head g-grid'>
+          <div className='project__intro'>
             <p className='section-label'>{date ? `${t('project')} · ${date}` : t('project')}</p>
-            <h1 className='mt-5'>{name}</h1>
-            {scopeKey && <p className='mt-5 text-sm text-[#737373]'>{t(scopeKey)}</p>}
+            <h1 className='project__title'>{name}</h1>
+            {scopeKey && <p className='project__scope'>{t(scopeKey)}</p>}
           </div>
-          {heroImage && <div className='relative h-64 overflow-hidden rounded-2xl border border-black/10 bg-[#EEEAE4]'><Image priority src={heroImage} alt={`${name} preview`} fill className={heroImageFit === 'contain' ? 'object-contain p-8' : 'object-cover'} /></div>}
+          {heroImage && <div className='project__hero g-rise'><Image priority src={heroImage} alt={`${name} preview`} fill sizes='(max-width: 899px) 100vw, 560px' className={heroImageFit === 'contain' ? 'object-contain p-8' : 'object-cover'} /></div>}
+        </Reveal>
+        <div className='project__body g-grid'>
+          <div className='project__overview'>
+            <h2>{t('overview')}</h2>
+            <p>{t(descriptionKey)}</p>
+          </div>
+          <div className='project__tech'>
+            <h2 className='project__tech-heading'>{t('technologies')}</h2>
+            <p>{technologies.join(' · ')}</p>
+          </div>
         </div>
-        <div className='mt-14 grid gap-10 md:grid-cols-[2fr_1fr]'>
-          <div>
-            <h2 className='text-2xl'>{t('overview')}</h2>
-            <p className='mt-4 max-w-2xl leading-7 text-gray-600'>{t(descriptionKey)}</p>
-          </div>
-          <div>
-            <p className='section-label'>{t('technologies')}</p>
-            <p className='mt-3 max-w-xs text-sm text-[#525252]'>{technologies.join(' · ')}</p>
-          </div>
-        </div>
-        <div className='mt-10'>
+        <div className='project__links'>
           {externalLinks.length > 0 ? (
-            <div className='flex flex-wrap gap-3'>
-              {externalLinks.map((link) => <a key={link.url} href={link.url} target='_blank' rel='noreferrer' className='primary-button'>{link.label} <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></a>)}
-            </div>
+            externalLinks.map((link) => <a key={link.url} href={link.url} target='_blank' rel='noreferrer' className='primary-button'>{link.label} <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></a>)
           ) : demoUrl ? (
             <a href={demoUrl} target='_blank' rel='noreferrer' className='primary-button'>
               {t('open-live-demo')} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
             </a>
           ) : (
-            <span className='inline-flex rounded-full border border-gray-300 px-6 py-3 text-sm text-gray-500'>{t('demo-coming')}</span>
+            <span className='secondary-button'>{t('demo-coming')}</span>
           )}
         </div>
         {images.length > 0 && (
-          <div className={`mt-16 grid gap-5 ${portraitImages ? 'grid-cols-2 md:grid-cols-4' : 'md:grid-cols-2'}`}>
-            {images.map((image, index) => <Image key={index} src={image} alt={`${name} screenshot ${index + 1}`} className={`w-full rounded-xl border border-gray-200 object-cover ${!portraitImages && index === 0 ? 'md:col-span-2' : ''}`} />)}
+          <div className={`project__shots ${portraitImages ? 'project__shots--portrait' : ''}`}>
+            {images.map((image, index) => <Image key={index} src={image} alt={`${name} screenshot ${index + 1}`} sizes={portraitImages ? '(max-width: 899px) 50vw, 240px' : '(max-width: 899px) 100vw, 976px'} />)}
           </div>
         )}
       </div>

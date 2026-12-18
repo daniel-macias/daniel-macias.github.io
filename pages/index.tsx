@@ -7,7 +7,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 
 export default function Home() {
   return (
-    <div>
+    <main className="home">
       <Head>
         <title>Daniel Macías | Software Developer</title>
         <meta name="description" content="Daniel Macías builds practical software, creative tools, and products for the web." />
@@ -33,7 +33,7 @@ export default function Home() {
     <Main />
     <About />
     <Projects />
-    </div>
+    </main>
   )
 }
 

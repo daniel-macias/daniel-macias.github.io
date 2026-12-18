@@ -8,12 +8,12 @@ export default function NotFound() {
     : { title: "That page isn't here", description: 'It may have moved while this site was being simplified.', back: 'Back home' };
 
   return (
-    <main className='flex min-h-screen items-center px-6 pt-20'>
-      <div className='mx-auto w-full max-w-[900px]'>
-        <p className='text-sm font-semibold uppercase tracking-[0.22em] text-[#737373]'>404</p>
-        <h1 className='mt-4 '>{copy.title}</h1>
-        <p className='mt-4 text-gray-600'>{copy.description}</p>
-        <Link href='/' className='mt-8 inline-flex rounded-full bg-[#262626] px-6 py-3 text-sm font-semibold text-white hover:bg-[#414141]'>
+    <main className='not-found'>
+      <div className='site-container'>
+        <p className='not-found__code g-outline'>404</p>
+        <h1 className='mt-8'>{copy.title}</h1>
+        <p className='mt-4 text-[var(--g-text)]'>{copy.description}</p>
+        <Link href='/' className='primary-button mt-8'>
           {copy.back}
         </Link>
       </div>
